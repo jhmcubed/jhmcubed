@@ -16,6 +16,10 @@ The source code for these projects is private for now; I'm happy to walk through
 
 - A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. Used by a group of 8 players so far.
 - The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores.
+- The plugin's side panel (Java Swing, RuneLite's own look), its two tabs: the page's settings and privacy, and capturing the player's 3D model for the page.
+
+  <img src="images/plugin-panel-page.png" alt="The Outside plugin's panel, Page tab: proof status, update and privacy controls, goal item, Dink webhook, the page's register" width="240"> <img src="images/plugin-panel-model.png" alt="The Outside plugin's panel, Model tab: capture the character as a still or in motion for the page" width="240">
+
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
 
 ![A player's page on outside.wiki: stats, the outstation viewer and the activity log](images/outside-player-page.png)
@@ -60,6 +64,17 @@ flowchart LR
 - **jute** (first picture) is a wavetable synthesizer and **bale** (second) is a mastering plugin with live loudness, band and kick readouts. Both are built in Rust as CLAP and VST3 plugins for FL Studio on Windows; jute also builds on macOS.
 - About 70 Rust test files render audio and compare it against stored references. A frozen record of every saved parameter fails the build if a change would break users' saved projects.
 - I compiled the audio engine to WebAssembly so it runs in a browser, and measured its speed and accuracy against the native build: bale's output differs from the native plugin by less than −127 dBFS, far below anything audible.
+
+## ⊂λ,ｍ⊙ institute: a desktop shell for my tools
+
+**Rust · WebView2 · Windows APIs · 2026**
+
+![The institute's front room: a rail of rooms, programs and services, and a tile for each](images/institute.png)
+
+- One window that holds my release dashboard, the local copy of the site, bale's browser build and the live outside.wiki pages, each kept running in its own embedded browser view while another is shown. Built in Rust with tao, wry (WebView2) and a tray icon, with its own frame instead of Windows' title bar.
+- Starts, stops and watches the local services it needs, launches FL Studio, jute, the outstation and RuneLite, and shows each one's state on the rail.
+- A small JavaScript bridge lets the pages inside reach each other and the app (open a room, start a service, read FL Studio's play state); pages loaded from the internet are kept out of it.
+- Optionally captures what Windows is playing (process loopback audio) so the dashboard's visuals react to it, only while that room is on screen.
 
 ---
 
