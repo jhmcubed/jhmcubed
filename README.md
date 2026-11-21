@@ -1,0 +1,63 @@
+# Jace Masters
+
+Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort Worth in February 2027. I've been building and shipping my own projects since 2024, when I hand-coded the first version of my website. Today I work across Python, JavaScript/TypeScript, Rust and Java, build with AI coding agents every day, and back what I ship with automated tests and a deploy pipeline that won't publish a failing build.
+
+Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
+
+The source code for these projects is private for now; I'm happy to walk through any of it on request.
+
+---
+
+## Outside: a RuneLite plugin and player pages
+
+**Java · Rust · TypeScript · Cloudflare Workers · 2026** · live at [outside.wiki](https://outside.wiki)
+
+![The outside.wiki front page: a globe of the game world with players' live positions](images/outside-globe.png)
+
+- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. Used by a group of 8 players so far.
+- The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores.
+- **outstation**, a Rust desktop client, streams a player's game window to viewers on their page through the same relay.
+- The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
+
+![A player's page on outside.wiki: stats, the outstation viewer and the activity log](images/outside-player-page.png)
+
+## ghillie.wiki: my music website and its tooling
+
+**JavaScript · Python · GitHub Actions · Playwright · 2024–present** · live at [ghillie.wiki](https://ghillie.wiki)
+
+![ghillie.wiki's music page](images/ghillie-wiki.png)
+
+- A single-page site with its own audio player, music-reactive canvas effects and an offline mode (a service worker).
+- **Deploy pipeline (GitHub Actions):** every push runs the site checks and unit tests, minifies files, stamps cache-busting versions, uploads the site, then checks it live. If a check fails, the deploy stops and the live site stays as it was.
+- **Generated content:** each release's facts live in one JSON record, and Python tools write every page that release touches from it. The deploy refuses a page that was edited by hand and has drifted from its record.
+- **Testing:** Python unit tests and six Playwright browser suites. I mapped and timed every check, then split the suites into sections that run only when a change reaches them, which cut the run time.
+- A local dashboard (Python and JavaScript) for managing releases: new songs from templates, audio bounces and the event log.
+
+## jute and bale: audio plugins in Rust
+
+**Rust · WebAssembly · WebGL · 2026**
+
+![bale's window running in a browser, drawn by WebGL from the plugin's own code](images/bale-window.png)
+
+- **jute** is a synthesizer and **bale** is a mastering plugin. Both are built in Rust as CLAP and VST3 plugins for FL Studio on Windows; jute also builds on macOS.
+- About 70 Rust test files render audio and compare it against stored references. A frozen record of every saved parameter fails the build if a change would break users' saved projects.
+- I compiled the audio engine to WebAssembly so it runs in a browser (above), and measured its speed and accuracy against the native build: bale's output differs from the native plugin by less than −127 dBFS, far below anything audible.
+
+---
+
+## Skills
+
+- **Languages:** Python, JavaScript, TypeScript, Rust, Java, HTML/CSS, Bash, PowerShell
+- **Testing:** Playwright, Python unittest, Rust tests, Node's test runner
+- **Pipelines and source control:** GitHub Actions, Git, pull requests
+- **Cloud:** Cloudflare Workers, Durable Objects, R2
+- **AI:** AI coding agents (Claude Code), prompt design, tool calling, multi-agent workflows
+- **Also:** WebAssembly, WebGL, Node.js, Gradle, Windows and Linux
+
+## How I work
+
+I build with AI coding agents (Claude Code) as a daily part of my workflow: I set the design and the requirements, review what the agent writes, and hold it to tests and checks before anything ships. Every project above has its own README, notes and test suites, and I can walk through any part of it.
+
+## Contact
+
+Email and phone are on my résumé. I'm also reachable through this GitHub profile.
