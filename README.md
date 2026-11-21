@@ -4,13 +4,13 @@ Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort W
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-The source code for these projects is private for now; I'm happy to walk through any of it on request.
+Public source: [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request.
 
 ---
 
 ## Outside: a RuneLite plugin and player pages
 
-**Java · Rust · TypeScript · Cloudflare Workers · 2026** · live at [outside.wiki](https://outside.wiki)
+**Java · Rust · TypeScript · Cloudflare Workers · 2026** · live at [outside.wiki](https://outside.wiki) · source: [plugin](https://github.com/jhmcubed/outside-plugin), [outstation and relay](https://github.com/jhmcubed/outstation)
 
 ![The outside.wiki front page: a globe of the game world with players' live positions](images/outside-globe.png)
 
@@ -40,6 +40,22 @@ flowchart LR
   H["Official hiscores"] -->|"name proof"| R
   W -->|"chat, polls"| R
 ```
+
+## Bitcrush: the game's software renderer, on the GPU
+
+**Java · GLSL · OpenCL · OpenGL · 2026** · [source](https://github.com/jhmcubed/bitcrush)
+
+- A RuneLite plugin that reproduces Old School RuneScape's 2007-era software renderer on the graphics card, pixel for pixel: vertices snapped to whole pixels, lighting stepped in the game's palette, textures stepped every 8 pixels, faces drawn in the game's own order. Players keep the classic look and gain the GPU's draw distance and an unlocked frame rate.
+- The renderer is a set of GLSL compute and fragment shaders (with OpenCL paths), built on RuneLite's open-source GPU plugin and reworked to follow the game's own drawing routines, down to how it adds up a triangle's edges in floating point.
+- Checked by a harness that draws test scenes twice, once on the GPU and once by a reference written from the game's routines, and compares every pixel; then compared side by side with the game's own renderer.
+
+## Item Trail: where every item went
+
+**Java · JUnit · 2026** · [source](https://github.com/jhmcubed/item-trail)
+
+- A RuneLite plugin that records everything that leaves a player's inventory or worn gear and why: dropped (with the tile and the time left before it despawns), sold, eaten, stored, used, turned into something else, or lost on death. Hovering an empty slot says what was there and what happened to it.
+- It never guesses: a cause is recorded only when something it saw says so (the menu option clicked, a store gaining the item at the same moment, the item appearing on the ground, the chat). Otherwise the entry says "gone, no cause seen."
+- Unit tests for the trail's logic and the panel, and a script that checks the source against the Plugin Hub's rules before submitting.
 
 ## ghillie.wiki: my music website and its tooling
 
@@ -85,11 +101,12 @@ flowchart LR
 ## Skills
 
 - **Languages:** Python, JavaScript, TypeScript, Rust, Java, HTML/CSS, Bash, PowerShell
-- **Testing:** Playwright, Python unittest, Rust tests, Node's test runner
+- **Testing:** Playwright, Python unittest, JUnit, Rust tests, Node's test runner
 - **Pipelines and source control:** GitHub Actions, Git, pull requests
 - **Cloud:** Cloudflare Workers, Durable Objects, R2
 - **AI:** AI coding agents (Claude Code), prompt design, tool calling, multi-agent workflows
-- **Also:** WebAssembly, WebGL, Node.js, Gradle, Windows and Linux
+- **Graphics:** GLSL shaders, OpenGL, OpenCL, WebGL, canvas
+- **Also:** WebAssembly, Node.js, Gradle, Windows and Linux
 
 ## How I work
 
