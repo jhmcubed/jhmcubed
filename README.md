@@ -48,6 +48,10 @@ flowchart LR
 ![ghillie.wiki's music page](images/ghillie-wiki.png)
 
 - A single-page site with its own audio player, music-reactive canvas effects and an offline mode (a service worker).
+- **[The listening room](https://ghillie.wiki/listen)** (desktop browsers): an interactive room drawn entirely in code on a canvas (about 16,000 lines of JavaScript; the only image file is the photo in the frame). The radio plays the music, and the room reacts to it through the Web Audio API: the screen's scope and spectrum, the instruments around the desk, the lights.
+
+  ![The listening room on ghillie.wiki: a dithered pixel-art room around a radio receiver, drawn on a canvas](images/listening-room.png)
+
 - **Deploy pipeline (GitHub Actions):** every push runs the site checks and unit tests, minifies files, stamps cache-busting versions, uploads the site, then checks it live. If a check fails, the deploy stops and the live site stays as it was.
 - **Generated content:** each release's facts live in one JSON record, and Python tools write every page that release touches from it. The deploy refuses a page that was edited by hand and has drifted from its record.
 - **Testing:** Python unit tests and six Playwright browser suites. I mapped and timed every check, then split the suites into sections that run only when a change reaches them, which cut the run time.
