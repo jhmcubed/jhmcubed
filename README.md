@@ -16,10 +16,26 @@ The source code for these projects is private for now; I'm happy to walk through
 
 - A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. Used by a group of 8 players so far.
 - The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores.
-- **outstation**, a Rust desktop client, streams a player's game window to viewers on their page through the same relay.
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
 
 ![A player's page on outside.wiki: stats, the outstation viewer and the activity log](images/outside-player-page.png)
+
+**outstation**, a Rust desktop app, streams a player's game window to viewers on their page through the same relay, with two-way chat, polls, the game's sound, and redaction of parts of the screen.
+
+| The app, transmitting | What a viewer sees on the page |
+| --- | --- |
+| ![The outstation app while transmitting: the picture going out, sound, chat and privacy settings](images/outstation-app.png) | ![The outstation viewer on a player's page: the live picture, a kill-count notification and chat](images/outstation-viewer.png) |
+
+How the pieces connect:
+
+```mermaid
+flowchart LR
+  P["RuneLite plugin<br/>(Java)"] -->|"stats, gear, quests<br/>HTTPS + per-page key"| R
+  O["outstation app<br/>(Rust)"] -->|"live picture, sound, chat<br/>WebSocket"| R
+  R["Relay<br/>Cloudflare Workers<br/>Durable Objects + R2"] --> W["outside.wiki/&lt;name&gt;<br/>player pages and globe"]
+  H["Official hiscores"] -->|"name proof"| R
+  W -->|"chat, polls"| R
+```
 
 ## ghillie.wiki: my music website and its tooling
 
