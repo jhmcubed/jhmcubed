@@ -37,11 +37,13 @@ The source code for these projects is private for now; I'm happy to walk through
 
 **Rust · WebAssembly · WebGL · 2026**
 
-![bale's window running in a browser, drawn by WebGL from the plugin's own code](images/bale-window.png)
+![jute's main page: two wavetable oscillators, the table's grains in 3D, the sub, filters and output](images/jute-main.png)
 
-- **jute** is a synthesizer and **bale** is a mastering plugin. Both are built in Rust as CLAP and VST3 plugins for FL Studio on Windows; jute also builds on macOS.
+![bale's window reading a riddim through its press: loudness, each band's share, the kick over the sub and what more drive would buy](images/bale-window.png)
+
+- **jute** (above) is a wavetable synthesizer and **bale** (below it) is a mastering plugin with live loudness, band and kick readouts. Both are built in Rust as CLAP and VST3 plugins for FL Studio on Windows; jute also builds on macOS.
 - About 70 Rust test files render audio and compare it against stored references. A frozen record of every saved parameter fails the build if a change would break users' saved projects.
-- I compiled the audio engine to WebAssembly so it runs in a browser (above), and measured its speed and accuracy against the native build: bale's output differs from the native plugin by less than −127 dBFS, far below anything audible.
+- I compiled the audio engine to WebAssembly so it runs in a browser, and measured its speed and accuracy against the native build: bale's output differs from the native plugin by less than −127 dBFS, far below anything audible.
 
 ---
 
