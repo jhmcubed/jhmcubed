@@ -16,8 +16,8 @@ The source code for these projects is private for now; I'm happy to walk through
 
 - A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. Used by a group of 8 players so far.
 - The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores.
-- The plugin's side panel (Java Swing, RuneLite's own look), its two tabs: the page's settings and privacy, and capturing the player's 3D model for the page.
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
+- The plugin's side panel (Java Swing, RuneLite's own look), its two tabs: the page's settings and privacy, and capturing the player's 3D model for the page.
 
   <img src="images/plugin-panel-page.png" alt="The Outside plugin's panel, Page tab: proof status, update and privacy controls, goal item, Dink webhook, the page's register" width="240"> <img src="images/plugin-panel-model.png" alt="The Outside plugin's panel, Model tab: capture the character as a still or in motion for the page" width="240">
 
