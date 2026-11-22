@@ -45,9 +45,9 @@ flowchart LR
 
 **Java · GLSL · OpenCL · OpenGL · 2026** · [source](https://github.com/jhmcubed/bitcrush) · waiting on RuneLite's upcoming GPU API before it can go on the Plugin Hub
 
-| The game's own software renderer: 50 FPS | Bitcrush: the same picture on the GPU, 165 FPS |
+| The game's own software renderer: 50 FPS | Bitcrush: the same picture on the GPU, 166 FPS |
 | --- | --- |
-| ![The same scene drawn by Old School RuneScape's own software renderer, at its 50 frame-a-second cap](images/bitcrush-off.png) | ![The same scene drawn by Bitcrush on the GPU, matching the software renderer's look at 165 frames a second](images/bitcrush.png) |
+| ![The same scene drawn by Old School RuneScape's own software renderer, at its 50 frame-a-second cap](images/bitcrush-off.png) | ![The same scene drawn by Bitcrush on the GPU, matching the software renderer's look at 166 frames a second](images/bitcrush.png) |
 
 Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's hard pixel edges and stepped shading, where the GPU plugin smooths them.
 
