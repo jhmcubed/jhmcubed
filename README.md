@@ -49,6 +49,10 @@ flowchart LR
 | --- | --- |
 | ![The same scene drawn by Old School RuneScape's own software renderer, at its 50 frame-a-second cap](images/bitcrush-off.png) | ![The same scene drawn by Bitcrush on the GPU, matching the software renderer's look at 165 frames a second](images/bitcrush.png) |
 
+Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's hard pixel edges and stepped shading, where the GPU plugin smooths them.
+
+![Close-ups of the same spot: the game's renderer and Bitcrush match; the GPU plugin is smoother](images/bitcrush-detail.png)
+
 - A RuneLite plugin that reproduces Old School RuneScape's 2007-era software renderer on the graphics card, pixel for pixel: vertices snapped to whole pixels, lighting stepped in the game's palette, textures stepped every 8 pixels, faces drawn in the game's own order. Players keep the classic look and gain the GPU's draw distance and an unlocked frame rate.
 - The renderer is a set of GLSL compute and fragment shaders (with OpenCL paths), built on RuneLite's open-source GPU plugin and reworked to follow the game's own drawing routines, down to how it adds up a triangle's edges in floating point.
 - Checked by a harness that draws test scenes twice, once on the GPU and once by a reference written from the game's routines, and compares every pixel; then compared side by side with the game's own renderer.
