@@ -45,6 +45,8 @@ flowchart LR
 
 **Java · GLSL · OpenCL · OpenGL · 2026** · [source](https://github.com/jhmcubed/bitcrush) · waiting on RuneLite's upcoming GPU API before it can go on the Plugin Hub
 
+![Bitcrush in the game: the 2007-era software renderer's look, drawn on the GPU at 165 frames a second](images/bitcrush.png)
+
 - A RuneLite plugin that reproduces Old School RuneScape's 2007-era software renderer on the graphics card, pixel for pixel: vertices snapped to whole pixels, lighting stepped in the game's palette, textures stepped every 8 pixels, faces drawn in the game's own order. Players keep the classic look and gain the GPU's draw distance and an unlocked frame rate.
 - The renderer is a set of GLSL compute and fragment shaders (with OpenCL paths), built on RuneLite's open-source GPU plugin and reworked to follow the game's own drawing routines, down to how it adds up a triangle's edges in floating point.
 - Checked by a harness that draws test scenes twice, once on the GPU and once by a reference written from the game's routines, and compares every pixel; then compared side by side with the game's own renderer.
