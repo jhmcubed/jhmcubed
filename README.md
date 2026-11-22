@@ -30,6 +30,8 @@ Public source: [outside-plugin](https://github.com/jhmcubed/outside-plugin), [ou
 | --- | --- |
 | ![The outstation app while transmitting: the picture going out, sound, chat and privacy settings](images/outstation-app.png) | ![The outstation viewer on a player's page: the live picture, a kill-count notification and chat](images/outstation-viewer.png) |
 
+In progress: fight replays on players' pages, rebuilt tick by tick from recorded encounters, with a 3D viewer that reads the game's own cache.
+
 How the pieces connect:
 
 ```mermaid
