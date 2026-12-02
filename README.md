@@ -30,9 +30,9 @@ Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [ou
 | --- | --- |
 | ![The outstation app while transmitting: the picture going out, sound, chat and privacy settings](images/outstation-app.png) | ![The outstation viewer on a player's page: the live picture, a kill-count notification and chat](images/outstation-viewer.png) |
 
-**Fight replays:** the plugin records a player's boss fights tick by tick (its recorder built on Mr Gnome's Encounter Recorder), and outside.wiki plays them back in 2D or 3D. The 3D scene is rebuilt in WebGL from the game's own files, which a Cloudflare Worker fetches from OpenRS2's archive and caches. Scrub through a fight, change its speed, see everyone's gear and hits tick by tick, save the recording or a video. [Watch one: sburb against Nex](https://outside.wiki/sburb/fight/AedMyoAdxQzBOUx0xaGKxg).
+**Fight replays:** the plugin records a player's boss fights tick by tick (its recorder built on Mr Gnome's Encounter Recorder), and outside.wiki plays them back in 2D or 3D. The 3D scene is rebuilt in WebGL from the game's own files, which a Cloudflare Worker fetches from OpenRS2's archive and caches. Scrub through a fight, change its speed, see everyone's gear and hits tick by tick, save the recording or a video. [Watch one: a three-player Fractured Archive raid, from the first boss to the reward chest](https://outside.wiki/sburb/fight/UV0R_qgP1joM_F9P72cpAw).
 
-![A recorded Nex fight on outside.wiki, rebuilt in 3D from its ticks, with the timeline and the player's gear](images/fight-replay.png)
+![A recorded raid on outside.wiki, rebuilt in 3D from its ticks: three players at the reward chest, the raid's bosses along the timeline](images/fight-replay.png)
 
 How the pieces connect:
 
