@@ -4,7 +4,7 @@ Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort W
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-Public source: [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request.
+Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request.
 
 ---
 
@@ -44,6 +44,17 @@ flowchart LR
   H["Official hiscores"] -->|"name proof"| R
   W -->|"chat, polls"| R
 ```
+
+## Outside groups: friends' accounts side by side
+
+**React · TypeScript · Vite · Vitest · Cloudflare Pages · 2026** · live at [outside-groups.pages.dev](https://outside-groups.pages.dev) · [source](https://github.com/jhmcubed/outside-groups)
+
+![Outside groups: five players picked from Outside, their totals side by side, the best in each row lit](images/outside-groups.png)
+
+- A React and TypeScript app on outside.wiki's public data: pick up to eight players and compare totals, every skill, kill counts and personal bests (the best in each row lit), with a feed of what the group's been doing lately.
+- One reusable table component draws all four comparisons from rows that say how a value is shown, what decides the winner (experience behind a level; total level ranked as the game's hiscores rank it) and whether lower is better.
+- The board lives in the address, so it can be shared as a link, and it refreshes every five minutes. A player whose page fails to load is named and the rest still show.
+- 35 tests with Vitest and Testing Library, covering the comparison logic, the relay client's paging, and the whole app against a fake relay. GitHub Actions runs them with the type check and build on every push, and Cloudflare Pages deploys from `main`.
 
 ## Bitcrush: the game's software renderer, on the GPU
 
@@ -113,11 +124,12 @@ Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's h
 ## Skills
 
 - **Languages:** Python, JavaScript, TypeScript, Rust, Java, HTML/CSS, Bash, PowerShell
-- **Testing:** Playwright, Python unittest, JUnit, Rust tests, Node's test runner
+- **Front end:** React, TypeScript, Vite, HTML/CSS, canvas
+- **Testing:** Vitest, Testing Library, Playwright, Python unittest, JUnit, Rust tests, Node's test runner
 - **Pipelines and source control:** GitHub Actions, Git, pull requests
 - **Cloud:** Cloudflare Workers, Durable Objects, R2
 - **AI:** AI coding agents (Claude Code), prompt design, tool calling, multi-agent workflows
-- **Graphics:** GLSL shaders, OpenGL, OpenCL, WebGL, canvas
+- **Graphics:** GLSL shaders, OpenGL, OpenCL, WebGL
 - **Also:** WebAssembly, Node.js, Gradle, Windows and Linux
 
 ## How I work
