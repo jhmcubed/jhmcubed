@@ -14,7 +14,7 @@ Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [ou
 
 ![The outside.wiki front page: a globe of the game world with players' live positions](images/outside-globe.png)
 
-- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. Used by a group of 8 players so far.
+- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. 21 players have pages so far.
 - The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores.
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
 - The plugin's side panel (Java Swing, RuneLite's own look), its two tabs: the page's settings and privacy, and capturing the player's 3D model for the page.
