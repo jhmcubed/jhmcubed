@@ -4,7 +4,7 @@ Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort W
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request.
+Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request.
 
 ---
 
@@ -55,6 +55,17 @@ flowchart LR
 - One reusable table component draws all four comparisons from rows that say how a value is shown, what decides the winner (experience behind a level; total level ranked as the game's hiscores rank it) and whether lower is better.
 - The board lives in the address, so it can be shared as a link, and it refreshes every five minutes. A player whose page fails to load is named and the rest still show.
 - 35 tests with Vitest and Testing Library, covering the comparison logic, the relay client's paging, and the whole app against a fake relay. GitHub Actions runs them with the type check and build on every push, and Cloudflare Pages deploys from `main`.
+
+## Debrief: a recorded boss fight, read tick by tick
+
+**React · TypeScript · Vite · Vitest · Web Workers · canvas · Cloudflare Pages · 2026** · live at [debrief.outside.wiki](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief)
+
+![Debrief on a slow Nex kill: the playhead dragged through the first minute, the wheel zooming in on one phase, a key stepping to the next stretches of lost ticks, a few seconds played, and the whole fight again](images/debrief.gif)
+
+- outside.wiki's replays are for watching a fight; Debrief is for studying one. It names every attack from the weapon and its animation, finds the ticks when the weapon was ready and nothing happened, and lays the damage, the prayers and the boss's moves out on one timeline, with outside.wiki's 3D replay beside it following the playhead.
+- Two kills of one boss line up phase by phase, the second drawn on the first's clock, so it shows where one was quicker. A boss's page reads every kill together: everyone's times, one player's trend, where they stood and how long each phase took.
+- A recording streams through a Web Worker as it downloads, into typed-array columns handed back to the page without copying: the longest public fight, 9,775 ticks, reads in under half a second. The timeline's lanes are canvases redrawn outside React, so zooming and panning keep every frame.
+- 92 tests with Vitest and Testing Library: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
 
 ## Bitcrush: the game's software renderer, on the GPU
 
@@ -124,7 +135,7 @@ Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's h
 ## Skills
 
 - **Languages:** Python, JavaScript, TypeScript, Rust, Java, HTML/CSS, Bash, PowerShell
-- **Front end:** React, TypeScript, Vite, HTML/CSS, canvas
+- **Front end:** React, TypeScript, Vite, Web Workers, HTML/CSS, canvas
 - **Testing:** Vitest, Testing Library, Playwright, Python unittest, JUnit, Rust tests, Node's test runner
 - **Pipelines and source control:** GitHub Actions, Git, pull requests
 - **Cloud:** Cloudflare Workers, Durable Objects, R2
