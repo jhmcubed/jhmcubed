@@ -69,7 +69,7 @@ flowchart LR
 
 ## Open transmission: one of my songs' FL Studio project, played in the browser
 
-**React · TypeScript · Vite · Vitest · Web Audio · AudioWorklet · canvas · Cloudflare Pages · 2026** · live at [open-transmission.pages.dev/deja-vu](https://open-transmission.pages.dev/deja-vu) · [source](https://github.com/jhmcubed/open-transmission)
+**React · TypeScript · Vite · Vitest · Web Audio · AudioWorklet · canvas · Cloudflare Pages · 2026** · live at [transmission.ghillie.wiki/deja-vu](https://transmission.ghillie.wiki/deja-vu) · [source](https://github.com/jhmcubed/open-transmission)
 
 ![Open transmission playing my song déjà vu from bar 33: the playhead crosses the arrangement's clips, drawn with their notes and waveforms, and the mixer's meters move; the kick's insert is opened, showing its plugin chain and its notes, then soloed, and everything else in the mixer goes quiet](images/open-transmission.webp)
 
