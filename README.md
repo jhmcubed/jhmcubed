@@ -4,7 +4,7 @@ Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort W
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request.
+Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request.
 
 ---
 
@@ -66,6 +66,18 @@ flowchart LR
 - Two kills of one boss line up phase by phase, the second drawn on the first's clock, so it shows where one was quicker. A boss's page reads every kill together: everyone's times, one player's trend, where they stood and how long each phase took.
 - A recording streams through a Web Worker as it downloads, into typed-array columns handed back to the page without copying: the longest public fight, 9,775 ticks, reads in under half a second. The timeline's lanes are canvases redrawn outside React, so zooming and panning keep every frame.
 - 92 tests with Vitest and Testing Library: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
+
+## Open transmission: one of my songs' FL Studio project, played in the browser
+
+**React · TypeScript · Vite · Vitest · Web Audio · AudioWorklet · canvas · Cloudflare Pages · 2026** · live at [open-transmission.pages.dev/deja-vu](https://open-transmission.pages.dev/deja-vu) · [source](https://github.com/jhmcubed/open-transmission)
+
+![Open transmission playing my song déjà vu from bar 33: the playhead crosses the arrangement's clips, drawn with their notes and waveforms, and the mixer's meters move; the kick's insert is opened, showing its plugin chain and its notes, then soloed, and everything else in the mixer goes quiet](images/open-transmission.webp)
+
+- FL Studio's project format is binary and undocumented, and it changes between versions. I wrote my own reader for it, first in Python for my drum-kit tools, then ported it to TypeScript with no dependencies and checked the port against the original on all 5,395 projects on my computer. Other readers exist; this one plays a song through its project: the arrangement drawn from the `.flp` in time with the release, every mixer insert soloed or muted from the stem FL rendered for it, and any insert opened to show its plugin chain, its notes and one hit of a drum.
+- The release and 46 stems are cut into segments on bar lines and scheduled to the sample on one Web Audio clock, with a calibration click that measures where each browser's decoder puts audio. A lookahead limiter in an AudioWorklet keeps the stems' sum under −1 dBTP, and decoded audio stays inside a memory budget (256 MB, 128 MB on a phone).
+- A Node tool makes each song's files and checks every step before the next: the stems against the project's mixer, their sum against FL's own render (correlation 0.9996 at lag 0), the release lined up, and no path from my computer or street address in any file.
+- Measured in headless Edge: the arrangement drawn 90–217 ms after the page opens, first sound 70 ms after a warm press, a solo heard 45 ms after it's pressed, and no late segment in 3 minutes of scripted seeking, zooming and looping. 91 tests with Vitest and Testing Library; CI checks the built site in a headless browser before Cloudflare Pages deploys it.
+- Its timeline engine is the one Debrief uses, split out as a package of its own: [timeline](https://github.com/jhmcubed/timeline).
 
 ## Bitcrush: the game's software renderer, on the GPU
 
@@ -135,7 +147,7 @@ Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's h
 ## Skills
 
 - **Languages:** Python, JavaScript, TypeScript, Rust, Java, HTML/CSS, Bash, PowerShell
-- **Front end:** React, TypeScript, Vite, Web Workers, HTML/CSS, canvas
+- **Front end:** React, TypeScript, Vite, Web Workers, Web Audio and AudioWorklet, HTML/CSS, canvas
 - **Testing:** Vitest, Testing Library, Playwright, Python unittest, JUnit, Rust tests, Node's test runner
 - **Pipelines and source control:** GitHub Actions, Git, pull requests
 - **Cloud:** Cloudflare Workers, Durable Objects, R2
