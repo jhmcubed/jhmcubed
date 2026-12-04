@@ -6,6 +6,15 @@ Before software, I spent three-plus years in technical support and relay communi
 
 Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
 
+## Start here: two React apps, live
+
+Both are React 19 and TypeScript (strict), tested with Vitest and Testing Library, and deployed to Cloudflare Pages by CI only when the checks pass. Each has its own README; more on both [below](#debrief-a-recorded-boss-fight-read-tick-by-tick).
+
+| [Debrief](https://debrief.outside.wiki) | [Open transmission](https://transmission.ghillie.wiki/deja-vu) |
+| --- | --- |
+| [![Debrief on a Nex kill: the 3D replay above a timeline of phases, attacks, lost ticks and damage](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing déjà vu: the arrangement's tracks of clips under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/deja-vu) |
+| A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase. 90 tests. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | One of my songs' FL Studio project, played in the browser: my own `.flp` reader, 46 stems on one Web Audio clock, every mixer insert soloed or muted. 129 tests. [Live](https://transmission.ghillie.wiki/deja-vu) · [source](https://github.com/jhmcubed/open-transmission) |
+
 ---
 
 ## Outside: a RuneLite plugin and player pages
