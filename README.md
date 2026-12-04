@@ -1,6 +1,6 @@
 # Jace Masters
 
-Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort Worth in February 2027. I've been building and shipping my own projects since 2024, when I hand-coded the first version of my website. Today I work across Python, JavaScript/TypeScript, Rust and Java, build with AI coding agents every day, and back what I ship with automated tests and a deploy pipeline that won't publish a failing build.
+Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort Worth in February 2027. Looking for an entry-level software developer role. I've been building and shipping my own projects since 2024, when I hand-coded the first version of my website. Today I work across Python, JavaScript/TypeScript, Rust and Java, build with AI coding agents every day, and back what I ship with automated tests and a deploy pipeline that won't publish a failing build.
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
