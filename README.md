@@ -4,7 +4,7 @@ Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort W
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request.
+Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
 
 ---
 
@@ -14,7 +14,7 @@ Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [de
 
 ![The outside.wiki front page: a globe of the game world with players' live positions](images/outside-globe.png)
 
-- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. 21 players have pages so far.
+- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. 22 players have pages so far, and the plugin has 169 JUnit tests.
 - The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores.
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
 - The plugin's side panel (Java Swing, RuneLite's own look), its two tabs: the page's settings and privacy, and capturing the player's 3D model for the page.
@@ -45,6 +45,13 @@ flowchart LR
   W -->|"chat, polls"| R
 ```
 
+## Open-source contributions: OpenScim and RuneLite's Plugin Hub
+
+**JavaScript · Java · since November 2026** · [my merged pull requests to OpenScim](https://github.com/realkadera/OpenScim/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged) · [to the Plugin Hub](https://github.com/runelite/plugin-hub/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged)
+
+- **[OpenScim](https://github.com/realkadera/OpenScim)**, another developer's open-source Old School RuneScape combat simulator, built in the browser: 78 of my pull requests merged since November 26. Boss mechanics checked against recorded kills and corrected (Vardorvis, the Leviathan, Araxxor and others), prayers, items, and the interface matched to the game's (the combat tab's tooltips, the setup window).
+- **RuneLite's Plugin Hub:** 10 updates to the Outside plugin merged through the Hub's review, each one checked against the Hub's rules before it's submitted.
+
 ## Outside groups: friends' accounts side by side
 
 **React · TypeScript · Vite · Vitest · Cloudflare Pages · 2026** · live at [outside-groups.pages.dev](https://outside-groups.pages.dev) · [source](https://github.com/jhmcubed/outside-groups)
@@ -54,7 +61,7 @@ flowchart LR
 - A React and TypeScript app on outside.wiki's public data: pick up to eight players and compare totals, every skill, kill counts and personal bests (the best in each row lit), with a feed of what the group's been doing lately.
 - One reusable table component draws all four comparisons from rows that say how a value is shown, what decides the winner (experience behind a level; total level ranked as the game's hiscores rank it) and whether lower is better.
 - The board lives in the address, so it can be shared as a link, and it refreshes every five minutes. A player whose page fails to load is named and the rest still show.
-- 35 tests with Vitest and Testing Library, covering the comparison logic, the relay client's paging, and the whole app against a fake relay. GitHub Actions runs them with the type check and build on every push, and Cloudflare Pages deploys from `main`.
+- 36 tests with Vitest and Testing Library, covering the comparison logic, the relay client's paging, and the whole app against a fake relay. GitHub Actions runs them with the type check and build on every push, and Cloudflare Pages deploys from `main`.
 
 ## Debrief: a recorded boss fight, read tick by tick
 
@@ -65,7 +72,7 @@ flowchart LR
 - outside.wiki's replays are for watching a fight; Debrief is for studying one. It names every attack from the weapon and its animation, finds the ticks when the weapon was ready and nothing happened, and lays the damage, the prayers and the boss's moves out on one timeline, with outside.wiki's 3D replay beside it following the playhead.
 - Two kills of one boss line up phase by phase, the second drawn on the first's clock, so it shows where one was quicker. A boss's page reads every kill together: everyone's times, one player's trend, where they stood and how long each phase took.
 - A recording streams through a Web Worker as it downloads, into typed-array columns handed back to the page without copying: the longest public fight, 9,775 ticks, reads in under half a second. The timeline's lanes are canvases redrawn outside React, so zooming and panning keep every frame.
-- 92 tests with Vitest and Testing Library: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
+- 90 tests with Vitest and Testing Library: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
 
 ## Open transmission: one of my songs' FL Studio project, played in the browser
 
@@ -76,7 +83,7 @@ flowchart LR
 - FL Studio's project format is binary and undocumented, and it changes between versions. I wrote my own reader for it, first in Python for my drum-kit tools, then ported it to TypeScript with no dependencies and checked the port against the original on all 5,395 projects on my computer. Other readers exist; this one plays a song through its project: the arrangement drawn from the `.flp` in time with the release, every mixer insert soloed or muted from the stem FL rendered for it, and any insert opened to show its plugin chain, its notes and one hit of a drum.
 - The release and 46 stems are cut into segments on bar lines and scheduled to the sample on one Web Audio clock, with a calibration click that measures where each browser's decoder puts audio. A lookahead limiter in an AudioWorklet keeps the stems' sum under −1 dBTP, and decoded audio stays inside a memory budget (256 MB, 128 MB on a phone).
 - A Node tool makes each song's files and checks every step before the next: the stems against the project's mixer, their sum against FL's own render (correlation 0.9996 at lag 0), the release lined up, and no path from my computer or street address in any file.
-- Measured in headless Edge: the arrangement drawn 90–217 ms after the page opens, first sound 70 ms after a warm press, a solo heard 45 ms after it's pressed, and no late segment in 3 minutes of scripted seeking, zooming and looping. 91 tests with Vitest and Testing Library; CI checks the built site in a headless browser before Cloudflare Pages deploys it.
+- Measured in headless Edge: the arrangement drawn 90–217 ms after the page opens, first sound 70 ms after a warm press, a solo heard 45 ms after it's pressed, and no late segment in 3 minutes of scripted seeking, zooming and looping. 129 tests with Vitest and Testing Library; CI checks the built site in a headless browser before Cloudflare Pages deploys it.
 - Its timeline engine is the one Debrief uses, split out as a package of its own: [timeline](https://github.com/jhmcubed/timeline).
 
 ## Bitcrush: the game's software renderer, on the GPU
