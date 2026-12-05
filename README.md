@@ -1,6 +1,6 @@
 # Jace Masters
 
-Self-taught software developer in Colorado, moving to Detroit or Dallas–Fort Worth in February 2027. Looking for an entry-level software developer role. I've been building and shipping my own projects since 2024, when I hand-coded the first version of my website. Today I work across Python, JavaScript/TypeScript, Rust and Java, build with AI coding agents every day, and back what I ship with automated tests and a deploy pipeline that won't publish a failing build.
+Self-taught software developer in Colorado Springs, open to relocating anywhere in the US (free to move from February 2027) or working remotely. Looking for an entry-level software developer role. I've been building and shipping my own projects since 2024, when I hand-coded the first version of my website. Today I work across Python, JavaScript/TypeScript, Rust and Java, build with AI coding agents every day, and back what I ship with automated tests and a deploy pipeline that won't publish a failing build.
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
@@ -13,7 +13,7 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 | [Debrief](https://debrief.outside.wiki) | [Open transmission](https://transmission.ghillie.wiki/deja-vu) |
 | --- | --- |
 | [![Debrief on a Nex kill: the 3D replay above a timeline of phases, attacks, lost ticks and damage](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing déjà vu: the arrangement's tracks of clips under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/deja-vu) |
-| A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase. 93 tests; runs in Docker too. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | One of my songs' FL Studio project, played in the browser: my own `.flp` reader, 46 stems on one Web Audio clock, every mixer insert soloed or muted. 129 tests. [Live](https://transmission.ghillie.wiki/deja-vu) · [source](https://github.com/jhmcubed/open-transmission) |
+| A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase, a coach and an MCP server so Claude can study a fight with you. 112 tests; runs in Docker too. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | One of my songs' FL Studio project, played in the browser: my own `.flp` reader, 46 stems on one Web Audio clock, every mixer insert soloed or muted. 129 tests. [Live](https://transmission.ghillie.wiki/deja-vu) · [source](https://github.com/jhmcubed/open-transmission) |
 
 ---
 
@@ -24,7 +24,7 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 ![The outside.wiki front page: a globe of the game world with players' live positions](images/outside-globe.png)
 
 - A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. 22 players have pages so far, and the plugin has 169 JUnit tests.
-- The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores.
+- The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores. Hiscores and kill history are kept in SQL (Cloudflare D1).
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
 - The plugin's side panel (Java Swing, RuneLite's own look), its two tabs: the page's settings and privacy, and capturing the player's 3D model for the page.
 
@@ -74,14 +74,15 @@ flowchart LR
 
 ## Debrief: a recorded boss fight, read tick by tick
 
-**React · TypeScript · Vite · Vitest · Web Workers · canvas · Docker · Cloudflare Pages · 2026** · live at [debrief.outside.wiki](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief)
+**React · TypeScript · Vite · Vitest · Web Workers · canvas · MCP · Workers AI · Docker · Cloudflare Pages · 2026** · live at [debrief.outside.wiki](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief)
 
 ![Debrief on a slow Nex kill, with outside.wiki's 3D replay above the timeline following the playhead: the playhead dragged through the first minute, the wheel zooming in on one phase, a key stepping to the next stretches of lost ticks, a few seconds played, and the whole fight again](images/debrief.webp)
 
 - outside.wiki's replays are for watching a fight; Debrief is for studying one. It names every attack from the weapon and its animation, finds the ticks when the weapon was ready and nothing happened, and lays the damage, the prayers and the boss's moves out on one timeline, with outside.wiki's 3D replay beside it following the playhead.
 - Two kills of one boss line up phase by phase, the second drawn on the first's clock, so it shows where one was quicker. A boss's page reads every kill together: everyone's times, one player's trend, where they stood and how long each phase took.
 - A recording streams through a Web Worker as it downloads, into typed-array columns handed back to the page without copying: the longest public fight, 9,775 ticks, reads in under half a second. The timeline's lanes are canvases redrawn outside React, so zooming and panning keep every frame.
-- 93 tests with Vitest and Testing Library: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
+- A coach turns a study into what's worth practising, every item counted from the ticks, and an [MCP server](https://github.com/jhmcubed/debrief#the-coach-and-claude) (eleven tools, run on your own computer) lets Claude or any MCP client ask about a player's fights. A short recap is written by a small model on Cloudflare Workers AI from the coach's numbers only, through a strict schema, so a recording can't inject a prompt; recaps are cached by a hash of their facts.
+- 112 tests with Vitest, Testing Library and the MCP SDK's client: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
 - `docker compose up` runs it locally: a multi-stage image whose build runs the tests, served by unprivileged nginx with a health check, read-only and with no capabilities. CI builds the image and smoke-tests the running container on every push.
 
 ## Open transmission: one of my songs' FL Studio project, played in the browser
