@@ -4,40 +4,37 @@ Self-taught software developer in Colorado Springs, open to relocating anywhere 
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
+Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation) (the trail camera and the relay), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
 
 ## Start here: two React apps, live
 
 Both are React 19 and TypeScript (strict), tested with Vitest and Testing Library, and deployed to Cloudflare Pages by CI only when the checks pass. Each has its own README; more on both [below](#debrief-a-recorded-boss-fight-read-tick-by-tick).
 
-| [Debrief](https://debrief.outside.wiki) | [Open transmission](https://transmission.ghillie.wiki/deja-vu) |
+| [Debrief](https://debrief.outside.wiki) | [Open transmission](https://transmission.ghillie.wiki) |
 | --- | --- |
-| [![Debrief on a Nex kill: the 3D replay above a timeline of phases, attacks, lost ticks and damage](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing déjà vu: the arrangement's tracks of clips under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/deja-vu) |
-| A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase, a coach and an MCP server so Claude can study a fight with you. 112 tests; runs in Docker too. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | One of my songs' FL Studio project, played in the browser: my own `.flp` reader, 46 stems on one Web Audio clock, every mixer insert soloed or muted. 129 tests. [Live](https://transmission.ghillie.wiki/deja-vu) · [source](https://github.com/jhmcubed/open-transmission) |
+| [![Debrief on a Nex kill: the 3D replay above a timeline of phases, attacks, lost ticks and damage](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing mud: FL Studio's playlist, piano roll, scopes and mixer, laid out as FL lays them, under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/mud) |
+| A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase, a coach and an MCP server so Claude can study a fight with you. 112 tests; runs in Docker too. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | My songs' own FL Studio projects, played in the browser (déjà vu and mud so far): my own `.flp` reader, every stem on one Web Audio clock, every mixer insert soloed or muted, the faders and automation moving. 131 tests. [Live](https://transmission.ghillie.wiki) · [source](https://github.com/jhmcubed/open-transmission) |
 
 ---
 
 ## Outside: a RuneLite plugin and player pages
 
-**Java · Rust · TypeScript · Cloudflare Workers · 2026** · live at [outside.wiki](https://outside.wiki) · source: [plugin](https://github.com/jhmcubed/outside-plugin), [outstation and relay](https://github.com/jhmcubed/outstation)
+**Java · Rust · TypeScript · Cloudflare Workers · 2026** · live at [outside.wiki](https://outside.wiki) · source: [plugin](https://github.com/jhmcubed/outside-plugin), [trail camera and relay](https://github.com/jhmcubed/outstation)
 
 ![The outside.wiki front page: a globe of the game world with players' live positions](images/outside-globe.png)
 
-- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. 22 players have pages so far, and the plugin has 169 JUnit tests.
+- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. 23 players have pages so far, and the plugin has 275 JUnit tests.
 - The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores. Hiscores and kill history are kept in SQL (Cloudflare D1).
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
-- The plugin's side panel (Java Swing, RuneLite's own look), its two tabs: the page's settings and privacy, and capturing the player's 3D model for the page.
+- Its next update, in the Hub's review now, posts a player's fights and glimpses (a pet, a level, a new collection log slot) to their own Discord, each with a turning picture of the moment, drawn by the plugin.
+- The plugin's side panel (Java Swing, RuneLite's own look), as its next update has it: the Page tab (the page's settings and privacy, goals, Dink, emotes) and the Encounters tab (recorded fights, best times kept until beaten, kept for good, posted to Discord).
 
-  <img src="images/plugin-panel-page.png" alt="The Outside plugin's panel, Page tab: proof status, update and privacy controls, goal item, Dink webhook, the page's register" width="240"> <img src="images/plugin-panel-model.png" alt="The Outside plugin's panel, Model tab: capture the character as a still or in motion for the page" width="240">
+  <img src="images/plugin-panel-page.png" alt="The Outside plugin's panel, Page tab: proof status, Update my page, goals, your year, who sees it, field reports with Dink, the register, the aether, emotes and the station key" width="240"> <img src="images/plugin-panel-encounters.png" alt="The Outside plugin's panel, Encounters tab: record my encounters, post my fights to Discord, and each recorded fight with its time, its best-time mark and whether it's on the page" width="240">
 
 
-![A player's page on outside.wiki: stats, the outstation viewer and the activity log](images/outside-player-page.png)
+![A player's page on outside.wiki with the trail camera's feed rolling in the page's main viewer: their card, the live picture of their game, the chat under it, and their character in 3D](images/outside-player-page.png)
 
-**outstation**, a Rust desktop app, streams a player's game window to viewers on their page through the same relay, with two-way chat, polls, the game's sound, and redaction of parts of the screen.
-
-| The app, transmitting | What a viewer sees on the page |
-| --- | --- |
-| ![The outstation app while transmitting: the picture going out, sound, chat and privacy settings](images/outstation-app.png) | ![The outstation viewer on a player's page: the live picture, a kill-count notification and chat](images/outstation-viewer.png) |
+**The ⊂λ,ｍ⊙ trail camera**, a Rust desktop app for Windows, streams a player's game window to their page through the same relay, with two-way chat, polls, the game's sound, redaction of parts of the screen, and clips of big moments sent to Discord. On the page the feed plays in the same viewer as recorded fights.
 
 **Fight replays:** the plugin records a player's boss fights tick by tick (its recorder built on Mr Gnome's Encounter Recorder), and outside.wiki plays them back in 2D or 3D. The 3D scene is rebuilt in WebGL from the game's own files, which a Cloudflare Worker fetches from OpenRS2's archive and caches. Scrub through a fight, change its speed, see everyone's gear and hits tick by tick, save the recording or a video. [Watch one: a three-player Fractured Archive raid, from the first boss to the reward chest](https://outside.wiki/sburb/fight/UV0R_qgP1joM_F9P72cpAw).
 
@@ -48,7 +45,7 @@ How the pieces connect:
 ```mermaid
 flowchart LR
   P["RuneLite plugin<br/>(Java)"] -->|"stats, gear, quests<br/>HTTPS + per-page key"| R
-  O["outstation app<br/>(Rust)"] -->|"live picture, sound, chat<br/>WebSocket"| R
+  O["⊂λ,ｍ⊙ trail camera<br/>(Rust)"] -->|"live picture, sound, chat<br/>WebSocket"| R
   R["Relay<br/>Cloudflare Workers<br/>Durable Objects + R2"] --> W["outside.wiki/&lt;name&gt;<br/>player pages and globe"]
   H["Official hiscores"] -->|"name proof"| R
   W -->|"chat, polls"| R
@@ -85,16 +82,17 @@ flowchart LR
 - 112 tests with Vitest, Testing Library and the MCP SDK's client: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
 - `docker compose up` runs it locally: a multi-stage image whose build runs the tests, served by unprivileged nginx with a health check, read-only and with no capabilities. CI builds the image and smoke-tests the running container on every push.
 
-## Open transmission: one of my songs' FL Studio project, played in the browser
+## Open transmission: my songs' FL Studio projects, played in the browser
 
-**React · TypeScript · Vite · Vitest · Web Audio · AudioWorklet · canvas · Cloudflare Pages · 2026** · live at [transmission.ghillie.wiki/deja-vu](https://transmission.ghillie.wiki/deja-vu) · [source](https://github.com/jhmcubed/open-transmission)
+**React · TypeScript · Vite · Vitest · Web Audio · AudioWorklet · canvas · Cloudflare Pages · 2026** · live at [transmission.ghillie.wiki](https://transmission.ghillie.wiki): [déjà vu](https://transmission.ghillie.wiki/deja-vu) and [mud](https://transmission.ghillie.wiki/mud) · [source](https://github.com/jhmcubed/open-transmission)
 
-![Open transmission playing my song déjà vu from bar 33: the playhead crosses the arrangement's clips, drawn with their notes and waveforms, and the mixer's meters move; the kick's insert is opened, showing its plugin chain and its notes, then soloed, and everything else in the mixer goes quiet](images/open-transmission.webp)
+![Open transmission playing my song mud from bar 41, laid out as FL Studio is: the playhead crosses the playlist and the piano roll of the opened insert, a Serum synth's, with its plugin chain on the left, while the scopes and the mixer's meters move with the music](images/open-transmission.webp)
 
-- FL Studio's project format is binary and undocumented, and it changes between versions. I wrote my own reader for it, first in Python for my drum-kit tools, then ported it to TypeScript with no dependencies and checked the port against the original on all 5,395 projects on my computer. Other readers exist; this one plays a song through its project: the arrangement drawn from the `.flp` in time with the release, every mixer insert soloed or muted from the stem FL rendered for it, and any insert opened to show its plugin chain, its notes and one hit of a drum.
-- The release and 46 stems are cut into segments on bar lines and scheduled to the sample on one Web Audio clock, with a calibration click that measures where each browser's decoder puts audio. A lookahead limiter in an AudioWorklet keeps the stems' sum under −1 dBTP, and decoded audio stays inside a memory budget (256 MB, 128 MB on a phone).
+- FL Studio's project format is binary and undocumented, and it changes between versions. I wrote my own reader for it, first in Python for my drum-kit tools, then ported it to TypeScript with no dependencies and checked the port against the original on all 5,395 projects on my computer. Other readers exist; this one plays a song through its project, laid out as FL is (the playlist, channel rack, piano roll and mixer, with FL's keys and mouse): the arrangement drawn from the `.flp` in time with the release, every mixer insert soloed or muted from the stem FL rendered for it (following every route it sends on, as FL does), the faders and pan knobs working by FL's own fader law, the song's automation moving them as it plays, scopes reading what's heard, and any insert opened to show its plugin chain, its notes and one hit of a drum.
+- Two songs so far: déjà vu (FL 26, 152 channels) and mud (FL 24, 92 channels), each made into its files by the same tool, and a front page listing both.
+- The release and its stems (46 for déjà vu) are cut into segments on bar lines and scheduled to the sample on one Web Audio clock, with a calibration click that measures where each browser's decoder puts audio. A lookahead limiter in an AudioWorklet keeps the stems' sum under −1 dBTP, and decoded audio stays inside a memory budget (256 MB, 128 MB on a phone).
 - A Node tool makes each song's files and checks every step before the next: the stems against the project's mixer, their sum against FL's own render (correlation 0.9996 at lag 0), the release lined up, and no path from my computer or street address in any file.
-- Measured in headless Edge: the arrangement drawn 90–217 ms after the page opens, first sound 70 ms after a warm press, a solo heard 45 ms after it's pressed, and no late segment in 3 minutes of scripted seeking, zooming and looping. 129 tests with Vitest and Testing Library; CI checks the built site in a headless browser before Cloudflare Pages deploys it.
+- Measured in headless Edge: the arrangement drawn 90–217 ms after the page opens, first sound 70 ms after a warm press, a solo heard 45 ms after it's pressed, and no late segment in 3 minutes of scripted seeking, zooming and looping. 131 tests with Vitest and Testing Library; CI checks the built site in a headless browser before Cloudflare Pages deploys it.
 - Its timeline engine is the one Debrief uses, split out as a package of its own: [timeline](https://github.com/jhmcubed/timeline).
 
 ## Bitcrush: the game's software renderer, on the GPU
@@ -137,26 +135,12 @@ Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's h
 - **Testing:** Python unit tests and six Playwright browser suites. I mapped and timed every check, then split the suites into sections that run only when a change reaches them, which cut the run time.
 - A local dashboard (Python and JavaScript) for managing releases: new songs from templates, audio bounces and the event log.
 
-## jute and bale: audio plugins in Rust
-
-**Rust · WebAssembly · WebGL · 2026**
-
-![jute's main page: two wavetable oscillators, the table's grains in 3D, the sub, filters and output](images/jute-main.png)
-
-![bale's window reading a riddim through its press: loudness, each band's share, the kick over the sub and what more drive would buy](images/bale-window.png)
-
-- **jute** (first picture) is a wavetable synthesizer and **bale** (second) is a mastering plugin with live loudness, band and kick readouts. Both are built in Rust as CLAP and VST3 plugins for FL Studio on Windows; jute also builds on macOS.
-- About 70 Rust test files render audio and compare it against stored references. A frozen record of every saved parameter fails the build if a change would break users' saved projects.
-- I compiled the audio engine to WebAssembly so it runs in a browser, and measured its speed and accuracy against the native build: bale's output differs from the native plugin by less than −127 dBFS, far below anything audible.
-
 ## ⊂λ,ｍ⊙ institute: a desktop shell for my tools
 
 **Rust · WebView2 · Windows APIs · 2026**
 
-![The institute's front room: a rail of rooms, programs and services, and a tile for each](images/institute.png)
-
-- One window that holds my release dashboard, the local copy of the site, bale's browser build and the live outside.wiki pages, each kept running in its own embedded browser view while another is shown. Built in Rust with tao, wry (WebView2) and a tray icon, with its own frame instead of Windows' title bar.
-- Starts, stops and watches the local services it needs, launches FL Studio, jute, the outstation and RuneLite, and shows each one's state on the rail.
+- One window that holds my release dashboard, the local copy of the site and the live outside.wiki pages, each kept running in its own embedded browser view while another is shown. Built in Rust with tao, wry (WebView2) and a tray icon, with its own frame instead of Windows' title bar.
+- Starts, stops and watches the local services it needs, launches FL Studio, the trail camera and RuneLite, and shows each one's state on the rail.
 - A small JavaScript bridge lets the pages inside reach each other and the app (open a room, start a service, read FL Studio's play state); pages loaded from the internet are kept out of it.
 - Optionally captures what Windows is playing (process loopback audio) so the dashboard's visuals react to it, only while that room is on screen.
 
@@ -168,10 +152,10 @@ Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's h
 - **Front end:** React, TypeScript, Vite, Web Workers, Web Audio and AudioWorklet, HTML/CSS, canvas
 - **Testing:** Vitest, Testing Library, Playwright, Python unittest, JUnit, Rust tests, Node's test runner
 - **Pipelines and source control:** GitHub Actions, Git, pull requests
-- **Cloud:** Cloudflare Workers, Durable Objects, R2
+- **Cloud:** Cloudflare Workers, Durable Objects, R2, D1 (SQL), Workers AI, Cloudflare Pages, Docker
 - **AI:** AI coding agents (Claude Code), prompt design, tool calling, multi-agent workflows
 - **Graphics:** GLSL shaders, OpenGL, OpenCL, WebGL
-- **Also:** WebAssembly, Node.js, Gradle, Windows and Linux
+- **Also:** Node.js, Gradle, Windows and Linux
 
 ## How I work
 
