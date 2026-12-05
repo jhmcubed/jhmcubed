@@ -13,7 +13,7 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 | [Debrief](https://debrief.outside.wiki) | [Open transmission](https://transmission.ghillie.wiki/deja-vu) |
 | --- | --- |
 | [![Debrief on a Nex kill: the 3D replay above a timeline of phases, attacks, lost ticks and damage](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing déjà vu: the arrangement's tracks of clips under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/deja-vu) |
-| A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase. 90 tests. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | One of my songs' FL Studio project, played in the browser: my own `.flp` reader, 46 stems on one Web Audio clock, every mixer insert soloed or muted. 129 tests. [Live](https://transmission.ghillie.wiki/deja-vu) · [source](https://github.com/jhmcubed/open-transmission) |
+| A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase. 93 tests; runs in Docker too. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | One of my songs' FL Studio project, played in the browser: my own `.flp` reader, 46 stems on one Web Audio clock, every mixer insert soloed or muted. 129 tests. [Live](https://transmission.ghillie.wiki/deja-vu) · [source](https://github.com/jhmcubed/open-transmission) |
 
 ---
 
@@ -74,14 +74,15 @@ flowchart LR
 
 ## Debrief: a recorded boss fight, read tick by tick
 
-**React · TypeScript · Vite · Vitest · Web Workers · canvas · Cloudflare Pages · 2026** · live at [debrief.outside.wiki](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief)
+**React · TypeScript · Vite · Vitest · Web Workers · canvas · Docker · Cloudflare Pages · 2026** · live at [debrief.outside.wiki](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief)
 
 ![Debrief on a slow Nex kill, with outside.wiki's 3D replay above the timeline following the playhead: the playhead dragged through the first minute, the wheel zooming in on one phase, a key stepping to the next stretches of lost ticks, a few seconds played, and the whole fight again](images/debrief.webp)
 
 - outside.wiki's replays are for watching a fight; Debrief is for studying one. It names every attack from the weapon and its animation, finds the ticks when the weapon was ready and nothing happened, and lays the damage, the prayers and the boss's moves out on one timeline, with outside.wiki's 3D replay beside it following the playhead.
 - Two kills of one boss line up phase by phase, the second drawn on the first's clock, so it shows where one was quicker. A boss's page reads every kill together: everyone's times, one player's trend, where they stood and how long each phase took.
 - A recording streams through a Web Worker as it downloads, into typed-array columns handed back to the page without copying: the longest public fight, 9,775 ticks, reads in under half a second. The timeline's lanes are canvases redrawn outside React, so zooming and panning keep every frame.
-- 90 tests with Vitest and Testing Library: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
+- 93 tests with Vitest and Testing Library: the rules pinned down on small hand-written recordings, real fights' numbers, and the views. Every view is a link. CI deploys to Cloudflare Pages only when the typecheck, tests and build pass.
+- `docker compose up` runs it locally: a multi-stage image whose build runs the tests, served by unprivileged nginx with a health check, read-only and with no capabilities. CI builds the image and smoke-tests the running container on every push.
 
 ## Open transmission: one of my songs' FL Studio project, played in the browser
 
