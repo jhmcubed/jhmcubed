@@ -66,7 +66,7 @@ flowchart LR
 
 **React · TypeScript · Vite · Vitest · Web Workers · canvas · MCP · Workers AI · Docker · Cloudflare Pages · 2026** · live at [debrief.outside.wiki](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief)
 
-![Debrief on a slow Nex kill, with outside.wiki's 3D replay above the timeline following the playhead: the playhead dragged through the first minute, the wheel zooming in on one phase, a key stepping to the next stretches of lost ticks, a few seconds played, and the whole fight again](images/debrief.webp)
+![Debrief on a slow Nex kill, with outside.wiki's 3D replay above the timeline following the playhead: the playhead dragged through the first minute, the wheel zooming in on one phase, a key stepping to the next stretch of lost ticks, a few seconds played at real speed, and the whole fight again](images/debrief.webp)
 
 - outside.wiki's replays are for watching a fight; Debrief is for studying one. It names every attack from the weapon and its animation, finds the ticks when the weapon was ready and nothing happened, and lays the damage, the prayers and the boss's moves out on one timeline, with outside.wiki's 3D replay beside it following the playhead.
 - Two kills of one boss line up phase by phase, the second drawn on the first's clock, so it shows where one was quicker. A boss's page reads every kill together: everyone's times, one player's trend, where they stood and how long each phase took.
