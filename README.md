@@ -12,7 +12,7 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 
 | [Debrief](https://debrief.outside.wiki) | [Open transmission](https://transmission.ghillie.wiki) |
 | --- | --- |
-| [![Debrief on a Nex kill: the 3D replay above a timeline of phases, attacks, lost ticks and damage](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing mud: FL Studio's playlist, piano roll, scopes and mixer, laid out as FL lays them, under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/mud) |
+| [![Debrief on a Nex kill: its time, attacks, lost ticks and damage; the coach naming what is worth practising; outside.wiki's 3D replay on the playhead, above the timeline](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing mud: FL Studio's playlist, piano roll, scopes and mixer, laid out as FL lays them, under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/mud) |
 | A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase, a coach and an MCP server so Claude can study a fight with you. 114 tests; runs in Docker too. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | My songs' own FL Studio projects, played in the browser (déjà vu and mud so far): my own `.flp` reader, every stem on one Web Audio clock, every mixer insert soloed or muted, the faders and automation moving. 133 tests. [Live](https://transmission.ghillie.wiki) · [source](https://github.com/jhmcubed/open-transmission) |
 
 ---
