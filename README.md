@@ -12,7 +12,7 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 
 | [Debrief](https://debrief.outside.wiki) | [Open transmission](https://transmission.ghillie.wiki) |
 | --- | --- |
-| [![Debrief on a Nex kill: the 3D replay above a timeline of phases, attacks, lost ticks and damage](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing mud: FL Studio's playlist, piano roll, scopes and mixer, laid out as FL lays them, under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/mud) |
+| [![Debrief on a Nex kill: its time, attacks, lost ticks and damage; the coach naming what is worth practising; outside.wiki's 3D replay on the playhead, above the timeline](images/debrief-still.jpg)](https://debrief.outside.wiki) | [![Open transmission playing mud: FL Studio's playlist, piano roll, scopes and mixer, laid out as FL lays them, under a moving playhead](images/open-transmission-still.jpg)](https://transmission.ghillie.wiki/mud) |
 | A recorded boss fight, read tick by tick: a canvas timeline, recordings streamed through a Web Worker, two kills lined up phase by phase, a coach and an MCP server so Claude can study a fight with you. 114 tests; runs in Docker too. [Live](https://debrief.outside.wiki) · [source](https://github.com/jhmcubed/debrief) | My songs' own FL Studio projects, played in the browser (déjà vu and mud so far): my own `.flp` reader, every stem on one Web Audio clock, every mixer insert soloed or muted, the faders and automation moving. 133 tests. [Live](https://transmission.ghillie.wiki) · [source](https://github.com/jhmcubed/open-transmission) |
 
 ---
@@ -35,6 +35,10 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 ![A player's page on outside.wiki with the trail camera's feed rolling in the page's main viewer: their card, the live picture of their game, the chat under it, and their character in 3D](images/outside-player-page.png)
 
 **The ⊂λ,ｍ⊙ trail camera**, a Rust desktop app for Windows, streams a player's game window to their page through the same relay, with two-way chat, polls, the game's sound, redaction of parts of the screen, and clips of big moments sent to Discord. On the page the feed plays in the same viewer as recorded fights.
+
+| The trail camera, rolling | What observers see on the player's page |
+| --- | --- |
+| <img src="images/trail-camera.png" alt="The ⊂λ,ｍ⊙ trail camera's window while rolling to one observer: the title, upload, the monitor showing what goes out, sound, chat and pings, the feed's chat" width="360"> | <img src="images/trail-camera-feed.png" alt="The feed on a player's outside.wiki page, in the same main viewer recorded fights play in, rolling to one observer, with the chat under it" width="440"> |
 
 **Fight replays:** the plugin records a player's boss fights tick by tick (its recorder built on Mr Gnome's Encounter Recorder), and outside.wiki plays them back in 2D or 3D. The 3D scene is rebuilt in WebGL from the game's own files, which a Cloudflare Worker fetches from OpenRS2's archive and caches. Scrub through a fight, change its speed, see everyone's gear and hits tick by tick, save the recording or a video. [Watch one: a three-player Fractured Archive raid, from the first boss to the reward chest](https://outside.wiki/sburb/fight/UV0R_qgP1joM_F9P72cpAw).
 
