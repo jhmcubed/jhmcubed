@@ -4,7 +4,7 @@ Self-taught software developer in Colorado Springs, open to relocating anywhere 
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-Public source: [outside-groups](https://github.com/jhmcubed/outside-groups), [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation) (the trail camera and the relay), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
+Public source: [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation) (the trail camera and the relay), [bitcrush](https://github.com/jhmcubed/bitcrush), [item-trail](https://github.com/jhmcubed/item-trail) and [outside-groups](https://github.com/jhmcubed/outside-groups). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
 
 ## Start here: two React apps, live
 
@@ -55,23 +55,14 @@ flowchart LR
   W -->|"chat, polls"| R
 ```
 
+**Outside groups** ([live](https://outside-groups.pages.dev) · [source](https://github.com/jhmcubed/outside-groups)): a small React and TypeScript board that puts friends' Outside pages side by side (totals, skills, kill counts, personal bests), with 36 tests.
+
 ## Open-source contributions: OpenScim and RuneLite's Plugin Hub
 
 **JavaScript · Java · since November 2026** · [my merged pull requests to OpenScim](https://github.com/realkadera/OpenScim/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged) · [to the Plugin Hub](https://github.com/runelite/plugin-hub/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged)
 
 - **[OpenScim](https://github.com/realkadera/OpenScim)**, another developer's open-source Old School RuneScape combat simulator, built in the browser: 78 of my pull requests merged since November 26. Boss mechanics checked against recorded kills and corrected (Vardorvis, the Leviathan, Araxxor and others), prayers, items, and the interface matched to the game's (the combat tab's tooltips, the setup window).
 - **RuneLite's Plugin Hub:** 10 updates to the Outside plugin merged through the Hub's review, each one checked against the Hub's rules before it's submitted.
-
-## Outside groups: friends' accounts side by side
-
-**React · TypeScript · Vite · Vitest · Cloudflare Pages · 2026** · live at [outside-groups.pages.dev](https://outside-groups.pages.dev) · [source](https://github.com/jhmcubed/outside-groups)
-
-![Outside groups: five players picked from Outside, their totals side by side, the best in each row lit](images/outside-groups.png)
-
-- A React and TypeScript app on outside.wiki's public data: pick up to eight players and compare totals, every skill, kill counts and personal bests (the best in each row lit), with a feed of what the group's been doing lately.
-- One reusable table component draws all four comparisons from rows that say how a value is shown, what decides the winner (experience behind a level; total level ranked as the game's hiscores rank it) and whether lower is better.
-- The board lives in the address, so it can be shared as a link, and it refreshes every five minutes. A player whose page fails to load is named and the rest still show.
-- 36 tests with Vitest and Testing Library, covering the comparison logic, the relay client's paging, and the whole app against a fake relay. GitHub Actions runs them with the type check and build on every push, and Cloudflare Pages deploys from `main`.
 
 ## Debrief: a recorded boss fight, read tick by tick
 
