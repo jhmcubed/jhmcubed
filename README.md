@@ -4,7 +4,7 @@ Self-taught software developer in Colorado Springs, open to relocating anywhere 
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-Public source: [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation) (the trail camera and the relay), [bitcrush](https://github.com/jhmcubed/bitcrush), [item-trail](https://github.com/jhmcubed/item-trail) and [outside-groups](https://github.com/jhmcubed/outside-groups). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
+Public source: [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation) (the trail camera and the relay), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
 
 ## Start here: two React apps, live
 
@@ -54,8 +54,6 @@ flowchart LR
   H["Official hiscores"] -->|"name proof"| R
   W -->|"chat, polls"| R
 ```
-
-**Outside groups** ([live](https://outside-groups.pages.dev) · [source](https://github.com/jhmcubed/outside-groups)): a small React and TypeScript board that puts friends' Outside pages side by side (totals, skills, kill counts, personal bests), with 36 tests.
 
 ## Open-source contributions: OpenScim and RuneLite's Plugin Hub
 
