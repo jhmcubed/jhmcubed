@@ -36,6 +36,10 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 
 **The ⊂λ,ｍ⊙ trail camera**, a Rust desktop app for Windows, streams a player's game window to their page through the same relay, with two-way chat, polls, the game's sound, redaction of parts of the screen, and clips of big moments sent to Discord. On the page the feed plays in the same viewer as recorded fights.
 
+| The trail camera, rolling | What observers see on the player's page |
+| --- | --- |
+| <img src="images/trail-camera.png" alt="The ⊂λ,ｍ⊙ trail camera's window while rolling to one observer: the title, upload, the monitor showing what goes out, sound, chat and pings, the feed's chat" width="360"> | <img src="images/trail-camera-feed.png" alt="The feed on a player's outside.wiki page, in the same main viewer recorded fights play in, rolling to one observer, with the chat under it" width="440"> |
+
 **Fight replays:** the plugin records a player's boss fights tick by tick (its recorder built on Mr Gnome's Encounter Recorder), and outside.wiki plays them back in 2D or 3D. The 3D scene is rebuilt in WebGL from the game's own files, which a Cloudflare Worker fetches from OpenRS2's archive and caches. Scrub through a fight, change its speed, see everyone's gear and hits tick by tick, save the recording or a video. [Watch one: a three-player Fractured Archive raid, from the first boss to the reward chest](https://outside.wiki/sburb/fight/UV0R_qgP1joM_F9P72cpAw).
 
 ![A recorded raid on outside.wiki, rebuilt in 3D from its ticks: three players at the reward chest as Ascension crossbows come out of it, the raid's bosses along the timeline](images/fight-replay.png)
