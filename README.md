@@ -1,10 +1,17 @@
 # Jace Masters
 
-Self-taught software developer in Colorado Springs, open to relocating anywhere in the US (free to move from February 2027) or working remotely. Looking for an entry-level software developer role. I've been building and shipping my own projects since 2024, when I hand-coded the first version of my website. Today I work across Python, JavaScript/TypeScript, Rust and Java, build with AI coding agents every day, and back what I ship with automated tests and a deploy pipeline that won't publish a failing build.
+Self-taught software developer in Colorado Springs, open to relocating anywhere in the US for the right role, or working remotely. Looking for a junior or entry-level software engineering role. I've been building and shipping my own projects since 2024, when I hand-coded the first version of my website. Today I work across Python, JavaScript/TypeScript, Rust and Java (and lately C++), build with AI coding agents every day, and back what I ship with automated tests and a deploy pipeline that won't publish a failing build.
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
 Public source: [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation) (the trail camera and the relay), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
+
+**At a glance**
+
+- **Real users:** [Outside](#outside-a-runelite-plugin-and-player-pages), my RuneLite plugin and its cloud backend, has 31 active users and 1,848 recorded boss fights uploaded for replay. 11 updates have gone through the Plugin Hub's review and been merged.
+- **Live apps:** two React and TypeScript apps, [Debrief](https://debrief.outside.wiki) and [Open transmission](https://transmission.ghillie.wiki), deployed by CI only when their checks pass.
+- **Tested:** 291 JUnit tests on the plugin, 259 on its backend, 114 and 134 on the two apps, and 575 Python unit tests plus six Playwright browser suites behind my own site's deploys.
+- **Code review:** 78 pull requests merged into another developer's open-source project.
 
 ## Start here: two React apps, live
 
@@ -23,10 +30,10 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 
 ![The outside.wiki front page: a globe of the game world with players' live positions](images/outside-globe.png)
 
-- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. 23 players have pages so far, and the plugin has 275 JUnit tests.
-- The backend runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores. Hiscores and kill history are kept in SQL (Cloudflare D1).
+- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. It has 31 active users and 1,848 recorded fights uploaded, and the plugin has 291 JUnit tests.
+- The backend (about 14,600 lines of TypeScript, 259 tests) runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores. Hiscores and kill history are kept in SQL (Cloudflare D1).
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
-- Its next update, in the Hub's review now, posts a player's fights and glimpses (a pet, a level, a new collection log slot) to their own Discord, each with a turning picture of the moment, drawn by the plugin.
+- Since its December 14 update, it posts a player's fights and glimpses (a pet, a level, a new collection log slot) to their own Discord, each with a turning picture of the moment, drawn by the plugin.
 - The plugin's side panel (Java Swing, RuneLite's own look), as the Plugin Hub's build has it: the Page tab (the page's settings and privacy, goals, Dink), the Model tab (capturing the player's 3D model for the page) and the Encounters tab (recorded fights, best times kept until beaten, kept for good, posted to Discord).
 
   <img src="images/plugin-panel-page.png" alt="The Outside plugin's panel, Page tab: proof status, Update my page, goals, who sees it, field reports with Dink, the register, the aether and the station key" width="240"> <img src="images/plugin-panel-model.png" alt="The Outside plugin's panel, Model tab: capture the character as a motion or a still for the page" width="240"> <img src="images/plugin-panel-encounters.png" alt="The Outside plugin's panel, Encounters tab: record my encounters, post to Discord, and each recorded fight with its time, its best-time mark and whether it's on the page" width="240">
@@ -34,7 +41,7 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 
 ![A player's page on outside.wiki with the trail camera's feed rolling in the page's main viewer: their card, the live picture of their game, the chat under it, and their character in 3D](images/outside-player-page.png)
 
-**The ⊂λ,ｍ⊙ trail camera**, a Rust desktop app for Windows, streams a player's game window to their page through the same relay, with two-way chat, polls, the game's sound, redaction of parts of the screen, and clips of big moments sent to Discord. On the page the feed plays in the same viewer as recorded fights.
+**The ⊂λ,ｍ⊙ trail camera**, a Rust desktop app for Windows (about 14,000 lines), streams a player's game window to their page through the same relay, with two-way chat, polls, the game's sound, redaction of parts of the screen, and clips of big moments sent to Discord. On the page the feed plays in the same viewer as recorded fights.
 
 | The trail camera, rolling | What observers see on the player's page |
 | --- | --- |
@@ -60,7 +67,7 @@ flowchart LR
 **JavaScript · Java · since November 2026** · [my merged pull requests to OpenScim](https://github.com/realkadera/OpenScim/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged) · [to the Plugin Hub](https://github.com/runelite/plugin-hub/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged)
 
 - **[OpenScim](https://github.com/realkadera/OpenScim)**, another developer's open-source Old School RuneScape combat simulator, built in the browser: 78 of my pull requests merged since November 26. Boss mechanics checked against recorded kills and corrected (Vardorvis, the Leviathan, Araxxor and others), prayers, items, and the interface matched to the game's (the combat tab's tooltips, the setup window).
-- **RuneLite's Plugin Hub:** 10 updates to the Outside plugin merged through the Hub's review, each one checked against the Hub's rules before it's submitted.
+- **RuneLite's Plugin Hub:** 11 updates to the Outside plugin merged through the Hub's review, each one checked against the Hub's rules before it's submitted.
 
 ## Debrief: a recorded boss fight, read tick by tick
 
@@ -125,8 +132,8 @@ Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's h
 
 - **Deploy pipeline (GitHub Actions):** every push runs the site checks and unit tests, minifies files, stamps cache-busting versions, uploads the site, then checks it live. If a check fails, the deploy stops and the live site stays as it was.
 - **Generated content:** each release's facts live in one JSON record, and Python tools write every page that release touches from it. The deploy refuses a page that was edited by hand and has drifted from its record.
-- **Testing:** Python unit tests and six Playwright browser suites. I mapped and timed every check, then split the suites into sections that run only when a change reaches them, which cut the run time.
-- A local dashboard (Python and JavaScript) for managing releases: new songs from templates, audio bounces and the event log.
+- **Testing:** 575 Python unit tests and six Playwright browser suites. I mapped and timed every check, then split the suites into sections that run only when a change reaches them, which cut the run time.
+- A local dashboard (Python and JavaScript, about 150 JSON API routes; private) for managing releases: it writes every page a new song touches from that song's record, and handles audio bounces and the event log.
 
 ## ⊂λ,ｍ⊙ institute: a desktop shell for my tools
 
@@ -137,17 +144,24 @@ Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's h
 - A small JavaScript bridge lets the pages inside reach each other and the app (open a room, start a service, read FL Studio's play state); pages loaded from the internet are kept out of it.
 - Optionally captures what Windows is playing (process loopback audio) so the dashboard's visuals react to it, only while that room is on screen.
 
+## lmtls.Wrath: a game engine (private, early)
+
+**C++23 · Direct3D 12 · HLSL · CMake · December 2026–present** · private for now; happy to walk through it
+
+- A Windows open-world game engine I started in December 2026: Direct3D 12 rendering with HLSL shaders, its own physics, and a portable core that builds and tests on Linux as well as Windows. About 30,000 lines and 188 tests so far.
+- Every runtime option is a switch that can be flipped live and compared A/B, and a headless runner lets tests and physics comparisons run without a window, writing their results as JSON.
+
 ---
 
 ## Skills
 
-- **Languages:** Python, JavaScript, TypeScript, Rust, Java, HTML/CSS, Bash, PowerShell
+- **Languages:** Python, JavaScript, TypeScript, Rust, Java, C++, HTML/CSS, Bash, PowerShell
 - **Front end:** React, TypeScript, Vite, Web Workers, Web Audio and AudioWorklet, HTML/CSS, canvas
 - **Testing:** Vitest, Testing Library, Playwright, Python unittest, JUnit, Rust tests, Node's test runner
 - **Pipelines and source control:** GitHub Actions, Git, pull requests
 - **Cloud:** Cloudflare Workers, Durable Objects, R2, D1 (SQL), Workers AI, Cloudflare Pages, Docker
 - **AI:** AI coding agents (Claude Code), prompt design, tool calling, multi-agent workflows
-- **Graphics:** GLSL shaders, OpenGL, OpenCL, WebGL
+- **Graphics:** GLSL and HLSL shaders, Direct3D 12, OpenGL, OpenCL, WebGL
 - **Also:** Node.js, Gradle, Windows and Linux
 
 ## How I work
