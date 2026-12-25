@@ -8,7 +8,7 @@ Public source: [debrief](https://github.com/jhmcubed/debrief), [open-transmissio
 
 **At a glance**
 
-- **Real users:** [Outside](#outside-a-runelite-plugin-and-player-pages), my RuneLite plugin and its cloud backend, has 37 active users and more than 3,500 recorded boss fights uploaded for replay. 11 updates have gone through the Plugin Hub's review and been merged.
+- **Real users:** [Outside](#outside-a-runelite-plugin-and-player-pages), my RuneLite plugin and its cloud backend, has 37 active users and more than 3,500 recorded boss fights uploaded for replay. 12 updates have gone through the Plugin Hub's review and been merged.
 - **Live apps:** two React and TypeScript apps, [Debrief](https://debrief.outside.wiki) and [Open transmission](https://transmission.ghillie.wiki), deployed by CI only when their checks pass.
 - **Tested:** 299 JUnit tests on the plugin, 260 on its backend, 114 and 134 on the two apps, and 599 Python unit tests plus six Playwright browser suites behind my own site's deploys.
 - **Code review:** 90 pull requests merged into another developer's open-source project.
@@ -34,9 +34,9 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 - The backend (about 14,800 lines of TypeScript, 260 tests) runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores. Hiscores and kill history are kept in SQL (Cloudflare D1).
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
 - Since its December 14 update, it posts a player's fights and glimpses (a pet, a level, a new collection log slot) to their own Discord, each with a turning picture of the moment, drawn by the plugin.
-- The plugin's side panel (Java Swing, RuneLite's own look), as the Plugin Hub's build has it: the Page tab (the page's settings and privacy, goals, Dink), the Model tab (capturing the player's 3D model for the page) and the Encounters tab (recorded fights, best times kept until beaten, kept for good, posted to Discord).
+- The plugin's side panel (Java Swing, RuneLite's own look), as the Plugin Hub's build has it: the Page tab (the page's settings and privacy, goals, Dink), the Model tab (capturing the player's 3D model for the page) and the Recordings tab (recorded fights, best times kept until beaten, kept for good, posted to Discord).
 
-  <img src="images/plugin-panel-page.png" alt="The Outside plugin's panel, Page tab: proof status, Update my page, goals, who sees it, field reports with Dink, the register, the aether and the station key" width="240"> <img src="images/plugin-panel-model.png" alt="The Outside plugin's panel, Model tab: capture the character as a motion or a still for the page" width="240"> <img src="images/plugin-panel-encounters.png" alt="The Outside plugin's panel, Encounters tab: record my encounters, post to Discord, and each recorded fight with its time, its best-time mark and whether it's on the page" width="240">
+  <img src="images/plugin-panel-page.png" alt="The Outside plugin's panel, Page tab: proof status, Update my page, goals, who sees it, your characters, field reports with Dink, the register, the aether and the station key" width="240"> <img src="images/plugin-panel-model.png" alt="The Outside plugin's panel, Model tab: capture the character as a motion or a still for the page" width="240"> <img src="images/plugin-panel-recordings.png" alt="The Outside plugin's panel, Recordings tab: record my encounters, post to Discord, and the recorded fights and trips, each with its time, how it ended and whether it's on the page" width="240">
 
 
 ![A player's page on outside.wiki: their card, a recorded raid in the page's main viewer with their recorded fights under it, their character in 3D, and the item they're after with their odds so far](images/outside-player-page.png)
@@ -67,7 +67,7 @@ flowchart LR
 **JavaScript · Java · since November 2026** · [my merged pull requests to OpenScim](https://github.com/realkadera/OpenScim/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged) · [to the Plugin Hub](https://github.com/runelite/plugin-hub/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged)
 
 - **[OpenScim](https://github.com/realkadera/OpenScim)**, another developer's open-source Old School RuneScape combat simulator, built in the browser: 90 of my pull requests merged since November 26. Boss mechanics checked against recorded kills and corrected (Vardorvis, the Leviathan, Araxxor and others), prayers, items, and the interface matched to the game's (the combat tab's tooltips, the setup window).
-- **RuneLite's Plugin Hub:** 11 updates to the Outside plugin merged through the Hub's review, each one checked against the Hub's rules before it's submitted.
+- **RuneLite's Plugin Hub:** 12 updates to the Outside plugin merged through the Hub's review, each one checked against the Hub's rules before it's submitted.
 
 ## Debrief: a recorded boss fight, read tick by tick
 
