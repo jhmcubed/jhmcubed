@@ -4,14 +4,14 @@ Self-taught software developer in Colorado Springs, open to relocating anywhere 
 
 Before software, I spent three-plus years in technical support and relay communications (T-Mobile, FirstSource): troubleshooting under pressure and explaining technical problems to people clearly.
 
-Public source: [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation) (the trail camera and the relay), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [78 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
+Public source: [debrief](https://github.com/jhmcubed/debrief), [open-transmission](https://github.com/jhmcubed/open-transmission), [timeline](https://github.com/jhmcubed/timeline), [outside-plugin](https://github.com/jhmcubed/outside-plugin), [outstation](https://github.com/jhmcubed/outstation) (the trail camera and the relay), [bitcrush](https://github.com/jhmcubed/bitcrush) and [item-trail](https://github.com/jhmcubed/item-trail). The rest is private for now; I'm happy to walk through any of it on request. I also contribute to other people's projects: [90 merged pull requests to OpenScim](#open-source-contributions-openscim-and-runelites-plugin-hub).
 
 **At a glance**
 
-- **Real users:** [Outside](#outside-a-runelite-plugin-and-player-pages), my RuneLite plugin and its cloud backend, has 31 active users and 1,848 recorded boss fights uploaded for replay. 11 updates have gone through the Plugin Hub's review and been merged.
+- **Real users:** [Outside](#outside-a-runelite-plugin-and-player-pages), my RuneLite plugin and its cloud backend, has 37 active users and more than 3,500 recorded boss fights uploaded for replay. 11 updates have gone through the Plugin Hub's review and been merged.
 - **Live apps:** two React and TypeScript apps, [Debrief](https://debrief.outside.wiki) and [Open transmission](https://transmission.ghillie.wiki), deployed by CI only when their checks pass.
-- **Tested:** 291 JUnit tests on the plugin, 259 on its backend, 114 and 134 on the two apps, and 575 Python unit tests plus six Playwright browser suites behind my own site's deploys.
-- **Code review:** 78 pull requests merged into another developer's open-source project.
+- **Tested:** 299 JUnit tests on the plugin, 260 on its backend, 114 and 134 on the two apps, and 599 Python unit tests plus six Playwright browser suites behind my own site's deploys.
+- **Code review:** 90 pull requests merged into another developer's open-source project.
 
 ## Start here: two React apps, live
 
@@ -30,8 +30,8 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 
 ![The outside.wiki front page: a globe of the game world with players' live positions](images/outside-globe.png)
 
-- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. It has 31 active users and 1,848 recorded fights uploaded, and the plugin has 291 JUnit tests.
-- The backend (about 14,600 lines of TypeScript, 259 tests) runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores. Hiscores and kill history are kept in SQL (Cloudflare D1).
+- A plugin published on RuneLite's Plugin Hub (RuneLite is the open-source client for Old School RuneScape). It sends a player's gear, skills, quests and achievements to their own page at `outside.wiki/<name>`. It has 37 active users and more than 3,500 recorded fights uploaded, and the plugin has 299 JUnit tests.
+- The backend (about 14,800 lines of TypeScript, 260 tests) runs on Cloudflare Workers, with Durable Objects for each player's live channel and R2 for storage. Each page has its own key, and a player proves the name is theirs by checking against the game's official hiscores. Hiscores and kill history are kept in SQL (Cloudflare D1).
 - The front page is a globe of the game world drawn on a canvas, showing where players are while they play.
 - Since its December 14 update, it posts a player's fights and glimpses (a pet, a level, a new collection log slot) to their own Discord, each with a turning picture of the moment, drawn by the plugin.
 - The plugin's side panel (Java Swing, RuneLite's own look), as the Plugin Hub's build has it: the Page tab (the page's settings and privacy, goals, Dink), the Model tab (capturing the player's 3D model for the page) and the Encounters tab (recorded fights, best times kept until beaten, kept for good, posted to Discord).
@@ -39,7 +39,7 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
   <img src="images/plugin-panel-page.png" alt="The Outside plugin's panel, Page tab: proof status, Update my page, goals, who sees it, field reports with Dink, the register, the aether and the station key" width="240"> <img src="images/plugin-panel-model.png" alt="The Outside plugin's panel, Model tab: capture the character as a motion or a still for the page" width="240"> <img src="images/plugin-panel-encounters.png" alt="The Outside plugin's panel, Encounters tab: record my encounters, post to Discord, and each recorded fight with its time, its best-time mark and whether it's on the page" width="240">
 
 
-![A player's page on outside.wiki with the trail camera's feed rolling in the page's main viewer: their card, the live picture of their game, the chat under it, and their character in 3D](images/outside-player-page.png)
+![A player's page on outside.wiki: their card, a recorded raid in the page's main viewer with their recorded fights under it, their character in 3D, and the item they're after with their odds so far](images/outside-player-page.png)
 
 **The ⊂λ,ｍ⊙ trail camera**, a Rust desktop app for Windows (about 14,000 lines), streams a player's game window to their page through the same relay, with two-way chat, polls, the game's sound, redaction of parts of the screen, and clips of big moments sent to Discord. On the page the feed plays in the same viewer as recorded fights.
 
@@ -49,7 +49,7 @@ Both are React 19 and TypeScript (strict), tested with Vitest and Testing Librar
 
 **Fight replays:** the plugin records a player's boss fights tick by tick (its recorder built on Mr Gnome's Encounter Recorder), and outside.wiki plays them back in 2D or 3D. The 3D scene is rebuilt in WebGL from the game's own files, which a Cloudflare Worker fetches from OpenRS2's archive and caches. Scrub through a fight, change its speed, see everyone's gear and hits tick by tick, save the recording or a video. [Watch one: a three-player Fractured Archive raid, from the first boss to the reward chest](https://outside.wiki/sburb/fight/UV0R_qgP1joM_F9P72cpAw).
 
-![A recorded raid on outside.wiki, rebuilt in 3D from its ticks: three players at the reward chest as Ascension crossbows come out of it, the raid's bosses along the timeline](images/fight-replay.png)
+![A recorded raid on outside.wiki, rebuilt in 3D from its ticks: three players at the reward chest, the raid's bosses along the timeline](images/fight-replay.png)
 
 How the pieces connect:
 
@@ -66,7 +66,7 @@ flowchart LR
 
 **JavaScript · Java · since November 2026** · [my merged pull requests to OpenScim](https://github.com/realkadera/OpenScim/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged) · [to the Plugin Hub](https://github.com/runelite/plugin-hub/pulls?q=is%3Apr+author%3Ajhmcubed+is%3Amerged)
 
-- **[OpenScim](https://github.com/realkadera/OpenScim)**, another developer's open-source Old School RuneScape combat simulator, built in the browser: 78 of my pull requests merged since November 26. Boss mechanics checked against recorded kills and corrected (Vardorvis, the Leviathan, Araxxor and others), prayers, items, and the interface matched to the game's (the combat tab's tooltips, the setup window).
+- **[OpenScim](https://github.com/realkadera/OpenScim)**, another developer's open-source Old School RuneScape combat simulator, built in the browser: 90 of my pull requests merged since November 26. Boss mechanics checked against recorded kills and corrected (Vardorvis, the Leviathan, Araxxor and others), prayers, items, and the interface matched to the game's (the combat tab's tooltips, the setup window).
 - **RuneLite's Plugin Hub:** 11 updates to the Outside plugin merged through the Hub's review, each one checked against the Hub's rules before it's submitted.
 
 ## Debrief: a recorded boss fight, read tick by tick
@@ -132,7 +132,7 @@ Up close, with RuneLite's GPU plugin for comparison: Bitcrush keeps the game's h
 
 - **Deploy pipeline (GitHub Actions):** every push runs the site checks and unit tests, minifies files, stamps cache-busting versions, uploads the site, then checks it live. If a check fails, the deploy stops and the live site stays as it was.
 - **Generated content:** each release's facts live in one JSON record, and Python tools write every page that release touches from it. The deploy refuses a page that was edited by hand and has drifted from its record.
-- **Testing:** 575 Python unit tests and six Playwright browser suites. I mapped and timed every check, then split the suites into sections that run only when a change reaches them, which cut the run time.
+- **Testing:** 599 Python unit tests and six Playwright browser suites. I mapped and timed every check, then split the suites into sections that run only when a change reaches them, which cut the run time.
 - A local dashboard (Python and JavaScript, about 150 JSON API routes; private) for managing releases: it writes every page a new song touches from that song's record, and handles audio bounces and the event log.
 
 ## ⊂λ,ｍ⊙ institute: a desktop shell for my tools
